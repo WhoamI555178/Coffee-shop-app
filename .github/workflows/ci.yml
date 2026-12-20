@@ -15,5 +15,5 @@ jobs:
     - name: 🐳 Налаштування Docker
       uses: docker/setup-buildx-action@v3
 
-    - name: 🏗️ Збірка Backend та Frontend (docker-compose)
-      run: docker-compose build
+    - name: 🏗️ Збірка Backend та Frontend (docker compose)
+      run: docker compose build
