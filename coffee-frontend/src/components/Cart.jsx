@@ -33,45 +33,45 @@ const Cart = () => {
 
     return (
         <div className="container mx-auto p-4 max-w-2xl">
-            <h1 className="text-3xl font-bold text-center mb-8 text-amber-800">🛒 Ваш Кошик</h1>
+            <h1 className="text-4xl font-extrabold text-center mb-10 text-amber-500 tracking-wide">🛒 Ваш Кошик</h1>
             
-            <div className="bg-white rounded-lg shadow-md p-6">
+            <div className="bg-gray-800 border border-gray-700 rounded-2xl shadow-lg p-8">
                 {cartItems.length === 0 ? (
-                    <p className="text-gray-500 text-center">Тут поки нічого немає...</p>
+                    <p className="text-gray-400 text-center text-lg">Тут поки нічого немає...</p>
                 ) : (
-                    <ul className="mb-6 space-y-2">
+                    <ul className="mb-8 space-y-4">
                         {cartItems.map((item, index) => (
-                            <li key={index} className="flex justify-between border-b pb-2">
-                                <span>{item.name}</span>
-                                <span className="font-bold">{item.price} ₴</span>
+                            <li key={index} className="flex justify-between border-b border-gray-700 pb-4 text-gray-200">
+                                <span className="text-lg">{item.name}</span>
+                                <span className="font-bold text-amber-400 text-lg">{item.price} ₴</span>
                             </li>
                         ))}
                     </ul>
                 )}
                 
-                <div className="text-2xl font-bold text-right mb-6 text-amber-700">
+                <div className="text-3xl font-extrabold text-right mb-8 text-amber-500">
                     Разом: {totalPrice} ₴
                 </div>
 
-                <form onSubmit={handleCheckout} className="space-y-4">
+                <form onSubmit={handleCheckout} className="space-y-6">
                     <input 
                         type="text" 
                         placeholder="Ваше ім'я" 
                         required 
                         value={customerName}
                         onChange={(e) => setCustomerName(e.target.value)}
-                        className="w-full p-2 border border-gray-300 rounded"
+                        className="w-full p-4 bg-gray-900 border border-gray-600 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors"
                     />
                     <button 
                         type="submit" 
                         disabled={loading || cartItems.length === 0}
-                        className="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded transition-colors disabled:bg-gray-400"
+                        className="w-full bg-amber-600 hover:bg-amber-500 text-white font-bold py-4 rounded-xl transition-all shadow-md hover:shadow-amber-500/20 disabled:bg-gray-700 disabled:text-gray-500 disabled:cursor-not-allowed"
                     >
                         {loading ? 'Оформлення... ⏳' : 'Підтвердити замовлення'}
                     </button>
                 </form>
 
-                {message && <p className="mt-4 text-center font-bold">{message}</p>}
+                {message && <p className="mt-6 text-center font-bold text-amber-400 text-lg">{message}</p>}
             </div>
         </div>
     );
